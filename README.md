@@ -1,2 +1,58 @@
 # rpg-journal
-Solo play RPG journal into Ren'Py story telling.
+
+Turn a solo-play RPG journal into a Ren'Py visual novel that replays the story.
+
+You keep journaling in Obsidian. `rpgj` reads the vault, separates the story
+from the dice, and builds a Ren'Py project you can click through — chapters,
+speakers, backgrounds, and an optional layer of mechanical asides you can toggle
+on when you want to remember how a scene actually went.
+
+It is a **reading experience, not a game**: no choices, no branching, no rolls.
+
+```
+journal/*.md  →  parse  →  story.ir.json  →  enrich (optional)  →  render  →  renpy/
+```
+
+The JSON in the middle is the point. It is human-readable and human-editable, so
+when the pipeline puts a line in the wrong character's mouth you fix it once and
+the fix survives every rebuild.
+
+## Status
+
+**Design complete, implementation not started.** The full handoff lives in
+[`docs/`](docs/) — start with [docs/00-BRIEF.md](docs/00-BRIEF.md), then
+[docs/08-WORK-PACKAGES.md](docs/08-WORK-PACKAGES.md).
+
+## Design decisions
+
+| | |
+|---|---|
+| Input | Obsidian / Markdown vault. Nothing about the format is mandatory. |
+| Conversion | Deterministic parser + optional LLM pass, over a reviewable JSON IR. |
+| Art | Placeholders plus an asset manifest, so real art can be dropped in later. |
+| RPG system | Agnostic. Mechanical lines are matched by configurable regex rules. |
+
+## Documents
+
+| Doc | Contents |
+|---|---|
+| [00-BRIEF](docs/00-BRIEF.md) | Scope, non-goals, success criteria, glossary |
+| [01-ARCHITECTURE](docs/01-ARCHITECTURE.md) | Pipeline, repo layout, CLI, config, file ownership |
+| [02-JOURNAL-FORMAT](docs/02-JOURNAL-FORMAT.md) | Input contract — what the parser understands |
+| [03-IR-SPEC](docs/03-IR-SPEC.md) | The intermediate representation |
+| [04-RENPY-OUTPUT-SPEC](docs/04-RENPY-OUTPUT-SPEC.md) | Generated Ren'Py, escaping, renderer/shell boundary |
+| [05-ENRICHMENT-SPEC](docs/05-ENRICHMENT-SPEC.md) | LLM tasks, caching, guardrails |
+| [06-ASSETS-SPEC](docs/06-ASSETS-SPEC.md) | Manifest and placeholder generation |
+| [07-TESTING-AND-CI](docs/07-TESTING-AND-CI.md) | Golden files, escaping tests, `renpy lint` |
+| [08-WORK-PACKAGES](docs/08-WORK-PACKAGES.md) | Task breakdown with acceptance criteria |
+| [09-CONVENTIONS](docs/09-CONVENTIONS.md) | Code standards, boundaries, definition of done |
+
+## Requirements
+
+- Python 3.11+
+- Ren'Py 8.x SDK (`$RENPY_SDK`)
+- An Anthropic API key, only if you want the LLM enrichment pass
+
+## License
+
+MIT
