@@ -2,7 +2,7 @@
 
 Audience: WP-5.
 
-Decision D3: v1 ships placeholder art plus a manifest describing everything the story needs. The manifest is the handoff to whoever makes the real art later.
+Decision D3: v1 supports InvokeAI for image generation, and ships fallback placeholder art plus a manifest describing everything the story needs. The manifest is the handoff to whoever makes the real art later if AI art is not used.
 
 ---
 
@@ -124,3 +124,48 @@ Documented in `README.md` for the eventual artist:
 3. Rebuild. The renderer's resolution order ([04-RENPY-OUTPUT-SPEC §5](04-RENPY-OUTPUT-SPEC.md#5-images--01_imagesrpy)) picks the real file up automatically and flips `status` to `final`.
 
 No code change, no config change, no manifest edit. Drop the file in and rebuild.
+
+## 5. Bill of Materials (BOM) & AI Generation Spec
+
+### 5.1 Specifications & Dimensions
+
+| Asset Kind | Dimensions | Format | Transparency | Description |
+|---|---|---|---|---|
+| Background (`bg`) | 1920 × 1080 (16:9) | PNG / JPG | Opaque (RGB) | Scene background image. |
+| Sprite (`sprite`) | 700 × 1200 | PNG | Transparent (RGBA) | Character portrait / silhouette. Must be transparent background. |
+| Inline (`inline`) | Variable | PNG / JPG | RGB / RGBA | Embedded vault graphics and props. |
+
+### 5.2 Fixture BOM: Fate Accelerated (`tests/fixtures/vaults/fate-accelerated`)
+
+#### Backgrounds (`images/bg/`)
+
+| Asset ID | Location Name | Expected Path | Prompt Hint for InvokeAI |
+|---|---|---|---|
+| `bg_afterlife_lounge` | Afterlife Lounge | `images/bg/bg_afterlife_lounge.png` | `cyberpunk underground lounge bar, dim cracked neon lights, rain outside window, leather booths, synth-whiskey glasses, dark atmospheric sci-fi, digital art` |
+| `bg_aethercorp_perimeter` | AetherCorp Perimeter | `images/bg/bg_aethercorp_perimeter.png` | `dark cyberpunk narrow alleyway behind massive high-tech skyscraper, heavy metal blast doors, exhaust vents with green light reflection, rainy night, digital art` |
+| `bg_aethercorp_vault` | AetherCorp Data Vault | `images/bg/bg_aethercorp_vault.png` | `high-tech server room interior, glowing azure liquid cooling tubes, glowing holographic main terminal, dark futuristic server racks, digital art` |
+
+#### Sprites (`images/sprite/`)
+
+| Asset ID | Character Name | Expected Path | Prompt Hint for InvokeAI |
+|---|---|---|---|
+| `val` | Valeria "Val" Vane | `images/sprite/val.png` | `cyberpunk female netrunner hacker, wearing visor, futuristic jacket, sidearm holster, glowing blue cybernetic accents, full body portrait, isolated on transparent background, digital art` |
+| `jax` | Jax Sterling | `images/sprite/jax.png` | `smooth cyberpunk male fixer, stylish futuristic coat, amber glowing ocular implant, confident expression, full body portrait, isolated on transparent background, digital art` |
+
+### 5.3 Fixture BOM: Drowned Chapel (`tests/fixtures/vaults/drowned-chapel`)
+
+#### Backgrounds (`images/bg/`)
+
+| Asset ID | Location Name | Expected Path | Prompt Hint for InvokeAI |
+|---|---|---|---|
+| `bg_drowned_chapel` | The Drowned Chapel | `images/bg/bg_drowned_chapel.png` | `flooded gothic chapel interior, waist-deep black water, floating wooden pews, dim green light, dark fantasy, digital painting` |
+| `bg_the_nave` | The Chapel Nave | `images/bg/bg_the_nave.png` | `dark ancient stone chapel nave, flickering taper candles, long eerie shadows, flooded stone floor, dark fantasy` |
+| `bg_the_reliquary` | The Reliquary | `images/bg/bg_the_reliquary.png` | `subterranean reliquary vault under ruined chapel, ancient rusted iron cages, murky green water, eerie glowing runes, dark fantasy` |
+
+#### Sprites (`images/sprite/`)
+
+| Asset ID | Character Name | Expected Path | Prompt Hint for InvokeAI |
+|---|---|---|---|
+| `kael` | Kael Ardan | `images/sprite/kael.png` | `weathered dark fantasy sellsword mercenary, worn leather and plate armor, broadsword, stoic expression, full body portrait, isolated on transparent background` |
+| `mira` | Mira | `images/sprite/mira.png` | `young dark fantasy scholar mystic, holding a brass lantern, robes, cautious look, full body portrait, isolated on transparent background` |
+

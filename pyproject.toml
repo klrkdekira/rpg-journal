@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpg-journal"
+version = "0.1.0"
+description = "Turn a solo-play RPG journal into a Ren'Py visual novel"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Chee Leong" }
+]
+dependencies = [
+  "pydantic>=2.0",
+  "typer>=0.9.0",
+  "python-frontmatter>=1.0.0",
+  "Jinja2>=3.0.0",
+  "Pillow>=10.0.0",
+  "tomli>=2.0.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+llm = [
+  "openai>=1.0.0",
+]
+dev = [
+  "pytest>=7.0.0",
+  "pytest-cov>=4.0.0",
+  "ruff>=0.1.0",
+]
+
+[project.scripts]
+rpgj = "rpg_journal.cli:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "live: mark test as requiring network/API access",
+]

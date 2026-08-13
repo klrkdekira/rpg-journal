@@ -1,54 +1,37 @@
-# rpg-journal — agent guidance
+# Agent Rules of Engagement — rpg-journal
 
-Converts a solo-play RPG journal (Obsidian Markdown) into a Ren'Py visual novel
-that **replays** the story. Reading experience, not a game. No choices, no dice.
+Refer to [`docs/09-CONVENTIONS.md`](docs/09-CONVENTIONS.md) for full details before writing code.
 
-## Start here
+## 1. File Ownership & Boundaries
+- Only edit paths owned by your Work Package ([docs/08-WORK-PACKAGES.md](docs/08-WORK-PACKAGES.md)).
+- **`ir/models.py`** is the ONLY place that defines the IR schema.
+- **`render/`** is the ONLY module that knows about Ren'Py syntax.
+- **`enrich/`** is the ONLY module that imports `openai` (must be lazy import).
+- **`errors.py`** (WP-0) is shared for reporting `Diagnostic` objects.
 
-1. [docs/00-BRIEF.md](docs/00-BRIEF.md) — scope, non-goals, glossary
-2. [docs/08-WORK-PACKAGES.md](docs/08-WORK-PACKAGES.md) — **your task assignment**
-3. [docs/09-CONVENTIONS.md](docs/09-CONVENTIONS.md) — rules of engagement
-4. [docs/03-IR-SPEC.md](docs/03-IR-SPEC.md) — the contract between every stage
+## 2. Code Quality & Formatting
+- Python 3.11+. Type annotations required on public functions.
+- Run `ruff check .` and `ruff format --check .` before calling a WP done.
+- Use `pathlib.Path` exclusively, never raw string manipulation for paths.
+- Pydantic v2 for data crossing stage boundaries; dataclasses internally.
 
-## The pipeline
+## 3. Determinism
+- **NO TIMESTAMPS** in generated `.rpy`, IR, manifests, or committed cache files.
+- Deterministic hashing via `sha256` (or `sha1` where IR spec dictates) over UTF-8 NFC text.
+- Sort all dictionary keys and collections before serializing JSON.
+- JSON output must use the canonical serializer in `ir/`.
 
-```
-journal/*.md  →  parse  →  story.ir.json  →  enrich (LLM, optional)  →  render  →  renpy/
-```
+## 4. Error Handling
+- **Content issues** (malformed markdown, unresolvable asset): emit a `Diagnostic` via `DiagnosticCollector` and fallback gracefully. Do NOT crash.
+- **Programming errors** (path escape, schema violation): raise exceptions immediately.
 
-## Rules that break the build if ignored
+## 5. Security & Containment
+- All output file writes must assert path containment within the designated directory (`generated/` or `build/`).
 
-- **No timestamps in any committed or golden artifact.** Not the IR, not the
-  manifest, not a `.rpy` header, not a cache entry. Golden tests compare bytes.
-- **Only `ir/models.py` defines the IR.** Need a field? Add it there and to the spec.
-- **Only `render/` knows Ren'Py exists.** No `{i}`, no escaped quotes, no `label`
-  anywhere else.
-- **Only `enrich/` imports `anthropic`, lazily.** `rpgj build --no-llm` must run
-  with `anthropic` uninstalled.
-- **The renderer writes only under `renpy/game/generated/`.** Assert containment
-  before every write; chapter IDs come from filenames.
-- **`renpy/game/generated/**` is wiped every build.** Never hand-edit it.
-  `renpy/game/shell/**` is human-owned and the renderer never touches it.
-- **Content problems are diagnostics, not exceptions.** A messy journal must
-  never crash the build. A violated invariant must always raise.
-- **`provenance: "human"` is immutable.** The enrich stage skips those fields.
-
-## Model defaults
-
-Enrichment uses `claude-opus-5` with structured outputs and prompt caching.
-No `temperature`/`top_p`/`top_k` — they 400. See
-[docs/05-ENRICHMENT-SPEC.md](docs/05-ENRICHMENT-SPEC.md).
-
-## Commands
-
-```bash
-rpgj build tests/fixtures/vaults/drowned-chapel   # full pipeline
-rpgj build --no-llm                               # deterministic, offline
-pytest -m "not live"
-ruff check . && ruff format --check .
-"$RENPY_SDK/renpy.sh" renpy/ lint --error-code    # required; CI runs it
-"$RENPY_SDK/renpy.sh" renpy/ run
-```
-
-Stay inside the paths your work package owns. If you need a change elsewhere,
-describe it rather than making it.
+## 6. Definition of Done
+1. All WP acceptance criteria met.
+2. `ruff check .` and `ruff format --check .` pass.
+3. `pytest -m "not live"` passes.
+4. Golden files updated/reviewed if relevant.
+5. Determinism test passes.
+6. `renpy lint` passes if output is affected.

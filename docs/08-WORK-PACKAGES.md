@@ -33,7 +33,7 @@ WP-2, WP-3, WP-4, WP-5, and WP-6 own disjoint directories and can run fully conc
 
 Build:
 
-1. `pyproject.toml` — Python 3.11+, deps per [01 §5](01-ARCHITECTURE.md#5-dependencies), `[project.optional-dependencies] llm = ["anthropic"]`, entry point `rpgj = "rpg_journal.cli:app"`. Ruff configured.
+1. `pyproject.toml` — Python 3.11+, deps per [01 §5](01-ARCHITECTURE.md#5-dependencies), `[project.optional-dependencies] llm = ["openai"]`, entry point `rpgj = "rpg_journal.cli:app"`. Ruff configured.
 2. `cli.py` — Typer app with **every** subcommand from [01 §3](01-ARCHITECTURE.md#3-cli-surface) present as a stub raising `NotImplementedError`. Global flags wired. Exit codes wired. Subcommands contain no logic; they call into modules.
 3. `config.py` — load `rpgj.toml`, merge with defaults, expose a frozen dataclass, compute `config_digest`.
 4. `errors.py` — `Diagnostic(file, line, severity, code, message)`, a collector, and a formatter. Everything else in the codebase reports through this.
@@ -94,13 +94,13 @@ Build:
 
 Build:
 
-1. `client.py` — lazy `anthropic` import, single-request and Batches paths, prompt caching, `stop_reason` handling. Model default `claude-opus-5`. No `temperature`/`top_p`/`top_k`.
+1. `client.py` — lazy `openai` import, single-request path, OpenAI-compatible endpoint configuration. Model default `gpt-4o`.
 2. `cache.py` — content-addressed store per [05 §4](05-ENRICHMENT-SPEC.md#4-cache). No timestamps in entries.
 3. `tasks/{cast,attribute,scene_meta,polish}.py` — each with `plan()` / `apply()` and a frozen versioned system prompt.
 4. `validate.py` — every check in [05 §6](05-ENRICHMENT-SPEC.md#6-output-validation), especially the polish bounds. Pure functions, exhaustively tested.
 5. Wire `rpgj enrich` with `--offline`, `--dry-run`, `--tasks`.
 
-**Done when:** `--offline` against the committed fixture cache is deterministic; `--dry-run` prints a readable diff and writes nothing; `rpgj build --no-llm` runs in an environment with `anthropic` uninstalled; every validation rejection path has a test; a beat with `provenance: "human"` is never included in a request.
+**Done when:** `--offline` against the committed fixture cache is deterministic; `--dry-run` prints a readable diff and writes nothing; `rpgj build --no-llm` runs in an environment with `openai` uninstalled; every validation rejection path has a test; a beat with `provenance: "human"` is never included in a request.
 
 **The bar for C2:** if you are unsure whether a task could invent content, it can. Add a validator.
 

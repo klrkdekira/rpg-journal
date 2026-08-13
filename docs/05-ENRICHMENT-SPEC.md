@@ -10,7 +10,7 @@ The enrich stage reads an IR and writes the same IR with more fields filled in. 
 
 | # | Constraint | Enforced by |
 |---|---|---|
-| C1 | The pipeline must work with `--no-llm`. | The `anthropic` import is lazy and lives only under `enrich/`. `rpgj build --no-llm` must run on a machine where `anthropic` is not installed. |
+| C1 | The pipeline must work with `--no-llm`. | The `openai` import is lazy and lives only under `enrich/`. `rpgj build --no-llm` must run on a machine where `openai` is not installed. |
 | C2 | The model never invents story content. | Task design (§3) + output validation (§6). Tasks are classification and rewriting, never generation. |
 | C3 | Builds are reproducible offline. | Content-addressed cache, committed to the repo. `--offline` fails on a miss rather than calling out. |
 | C4 | Human edits are never overwritten. | Any field with `provenance: "human"` is skipped. Checked before the request is built, so we don't even pay for it. |
@@ -22,12 +22,16 @@ C2 is the one that matters most to the user. This is *their* journal — a model
 ## 2. Client setup
 
 ```python
-import anthropic
+import openai
 
-client = anthropic.Anthropic()   # resolves ANTHROPIC_API_KEY or an `ant auth login` profile
+client = openai.OpenAI(
+    api_key=cfg.api_key or os.getenv("OPENAI_API_KEY"),
+    base_url=cfg.base_url
+    or os.getenv("OPENAI_BASE_URL"),  # allows pointing to local/custom endpoints
+)
 ```
 
-Default model: **`claude-opus-5`**. Configurable via `rpgj.toml` `[enrich].model` or `--model`. Do not downgrade the default for cost reasons — that is the user's call, and `--model claude-sonnet-5` is right there.
+Default model: **`gpt-4o`**. Configurable via `rpgj.toml` `[enrich].model` or `--model`. You can also configure `[enrich].base_url` or `OPENAI_BASE_URL` to target any OpenAI-compatible server (e.g. LocalAI, vLLM, Ollama, LM Studio).
 
 Request shape for a single call:
 
@@ -35,13 +39,15 @@ Request shape for a single call:
 resp = client.messages.create(
     model=cfg.model,
     max_tokens=8000,
-    system=[{
-        "type": "text",
-        "text": TASK_SYSTEM_PROMPT,          # frozen per task+version
-        "cache_control": {"type": "ephemeral"},
-    }],
+    system=[
+        {
+            "type": "text",
+            "text": TASK_SYSTEM_PROMPT,  # frozen per task+version
+            "cache_control": {"type": "ephemeral"},
+        }
+    ],
     output_config={
-        "effort": cfg.effort,                # "low" | "medium" | "high" | "xhigh" | "max"
+        "effort": cfg.effort,  # "low" | "medium" | "high" | "xhigh" | "max"
         "format": {"type": "json_schema", "schema": TASK_SCHEMA},
     },
     messages=[{"role": "user", "content": payload}],
@@ -70,10 +76,12 @@ A full-vault enrich is hundreds of independent chunks with no ordering dependenc
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 
-batch = client.messages.batches.create(requests=[
-    Request(custom_id=chunk.cache_key, params=MessageCreateParamsNonStreaming(...))
-    for chunk in chunks
-])
+batch = client.messages.batches.create(
+    requests=[
+        Request(custom_id=chunk.cache_key, params=MessageCreateParamsNonStreaming(...))
+        for chunk in chunks
+    ]
+)
 ```
 
 Poll `batches.retrieve(id).processing_status` until `"ended"`, then stream `batches.results(id)`.
@@ -139,14 +147,18 @@ cache/llm/{task}/{sha256(cache_key)[:2]}/{sha256(cache_key)}.json
 ```
 
 ```python
-cache_key = json.dumps({
-    "task": task_name,
-    "prompt_version": PROMPT_VERSION,   # bumped by hand when the prompt changes
-    "model": model_id,
-    "effort": effort,
-    "schema_digest": sha256_of_output_schema,
-    "payload": chunk_payload,           # the exact user content
-}, sort_keys=True, ensure_ascii=False)
+cache_key = json.dumps(
+    {
+        "task": task_name,
+        "prompt_version": PROMPT_VERSION,  # bumped by hand when the prompt changes
+        "model": model_id,
+        "effort": effort,
+        "schema_digest": sha256_of_output_schema,
+        "payload": chunk_payload,  # the exact user content
+    },
+    sort_keys=True,
+    ensure_ascii=False,
+)
 ```
 
 Stored entry:

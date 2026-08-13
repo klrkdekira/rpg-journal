@@ -1,0 +1,33 @@
+[project]
+title   = "The Drowned Chapel"
+author  = "Chee Leong"
+vault   = "journal"
+build   = "build"
+renpy   = "renpy"
+
+[parse]
+exclude = ["templates/**", ".obsidian/**", "**/README.md"]
+order   = "frontmatter"
+
+[parse.rules]
+mechanic = [
+  { pattern = '^\s*>\s*(Oracle|Ask the Oracle)[:\s]', type = "oracle",   render = "aside" },
+  { pattern = '\b(roll(ed)?|d100|d6|2d10|4dF)\b',    type = "mechanic", render = "aside" },
+  { pattern = '^\s*-\s*\[[ x]\]',                    type = "mechanic", render = "hidden" },
+  { pattern = '^\s*\(OOC[:\s]',                      type = "meta",     render = "hidden" },
+]
+
+[enrich]
+enabled = true
+model   = "gpt-4o"
+tasks   = ["cast", "attribute", "scene_meta"]
+effort  = "medium"
+
+[render]
+mode            = "adv"
+nvl_run_length  = 4
+show_mechanics_default = false
+
+[assets]
+bg_size     = [1920, 1080]
+sprite_size = [700, 1200]

@@ -34,7 +34,7 @@ These were decided with the project owner before design. Do not relitigate them;
 |---|---|---|
 | D1 | **Input is Markdown / an Obsidian vault** | Parser must tolerate freeform structure, YAML frontmatter, `[[wikilinks]]`, callouts, and task lines. No schema is imposed on the author. |
 | D2 | **Hybrid conversion: deterministic rules + optional LLM, over a reviewable IR** | A JSON intermediate representation sits between parsing and rendering. It is human-readable, human-editable, and diffable. The LLM stage is optional and cached. |
-| D3 | **Placeholders + asset manifest for v1** | No real art. Generate solid-colour labelled placeholders and emit a manifest listing every asset the story needs, so art can be dropped in later without touching code. |
+| D3 | **Placeholders & AI Art for v1** | Use InvokeAI for image generation. Fallback to solid-colour labelled placeholders and emit an asset manifest if AI generation fails, so art can be dropped in later. |
 | D4 | **System-agnostic** | No Ironsworn/Mythic/etc. assumptions baked in. Mechanical lines are detected by generic heuristics plus user-supplied regex rules in config. |
 
 ## 4. Scope
@@ -47,13 +47,15 @@ These were decided with the project owner before design. Do not relitigate them;
 - Human overrides that survive re-runs of the pipeline.
 - Render a Ren'Py project: characters, chapters, scenes, images, and a runtime shell.
 - Placeholder image generation + an asset manifest.
+- AI image generation using an InvokeAI endpoint.
+- Voice generation using remote TTS services.
 - A chapter/scene select screen, autoplay, and a toggle that shows or hides the mechanical asides.
 - `renpy lint` clean output, verified in CI.
 
 ### Out of scope (v1) — do not build these
 
 - Player choices, branching, or any gameplay. This is replay only.
-- Real artwork, AI art generation, music, or voice.
+- Real artwork, music.
 - A GUI editor for the IR. The IR is edited in a text editor.
 - Live sync / file watching. The pipeline is run manually.
 - Distribution builds (`renpy distribute`), itch.io packaging, web export.

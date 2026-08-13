@@ -17,7 +17,7 @@ The one shared file is `src/rpg_journal/errors.py` (WP-0). Add diagnostic codes 
 
 1. Only `ir/models.py` defines IR shape. If your stage wants a new field, it goes in the models and in [03-IR-SPEC](03-IR-SPEC.md) — not into a dict you pass around.
 2. Only `render/` knows Ren'Py exists. No `{i}` tags, no escaped quotes, no `label` anywhere else.
-3. Only `enrich/` imports `anthropic`, and it imports it lazily inside functions. `import rpg_journal.cli` must succeed with `anthropic` uninstalled.
+3. Only `enrich/` imports `openai`, and it imports it lazily inside functions. `import rpg_journal.cli` must succeed with `openai` uninstalled.
 
 ## 2. Python style
 

@@ -76,8 +76,7 @@ rpg-journal/
 │   │   ├── blocks.py             Markdown → raw blocks.
 │   │   ├── classify.py           Raw block → beat type.
 │   │   └── rules.py              User-supplied regex rule evaluation.
-│   ├── enrich/
-│   │   ├── client.py             Anthropic client + Batches wrapper.
+│   │   ├── client.py             OpenAI-compatible client wrapper.
 │   │   ├── cache.py              Content-addressed response cache.
 │   │   ├── validate.py           Guardrails on LLM output.
 │   │   └── tasks/                One module per enrichment task.
@@ -208,10 +207,10 @@ Python **3.11+** (the pipeline; unrelated to whatever Python the Ren'Py SDK bund
 | `python-frontmatter` | YAML frontmatter | parse |
 | `Jinja2` | `.rpy` templates | render |
 | `Pillow` | placeholder PNGs | assets |
-| `anthropic` | LLM enrichment | enrich |
+| `openai` | LLM enrichment (OpenAI-compatible API) | enrich |
 | `pytest`, `ruff` | dev | — |
 
-Enrichment is an optional extra: `pip install -e ".[llm]"`. The rest of the pipeline must import and run with `anthropic` absent — `rpgj build --no-llm` on a machine with no `anthropic` installed must work.
+Enrichment is an optional extra: `pip install -e ".[llm]"`. The rest of the pipeline must import and run with `openai` absent — `rpgj build --no-llm` on a machine with no `openai` installed must work.
 
 Ren'Py **8.x SDK** is an external tool, not a Python dependency. Its path comes from `$RENPY_SDK` or `rpgj.toml`. `rpgj doctor` reports whether it is findable.
 

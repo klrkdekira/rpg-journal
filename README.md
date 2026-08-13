@@ -51,7 +51,9 @@ the fix survives every rebuild.
 
 - Python 3.11+
 - Ren'Py 8.x SDK (`$RENPY_SDK`)
-- An Anthropic API key, only if you want the LLM enrichment pass
+- An OpenAI-compatible API key or base URL endpoint, only if you want the LLM enrichment pass
+- InvokeAI endpoint, if you want AI image generation
+- Remote TTS service credentials, if you want voice generation
 
 ## License
 

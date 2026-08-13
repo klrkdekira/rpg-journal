@@ -100,7 +100,7 @@ Rules:
 | Beat type | Emitted |
 |---|---|
 | `narration` | `"escaped text"` |
-| `dialogue` (speaker known) | `c_{speaker} "escaped text"` |
+| `dialogue` (speaker known) | `voice "audio/voice/..."` (if TTS generated) followed by `c_{speaker} "escaped text"` |
 | `dialogue` (speaker null) | `"\"escaped text\""` — narration, quotes preserved |
 | `thought` | `c_{speaker}_thought "escaped text"` |
 | `oracle` | `c_oracle "escaped question + answer + roll"`, or `raw` if unstructured |

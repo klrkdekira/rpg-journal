@@ -1,0 +1,363 @@
+{
+  "chapters": [
+    {
+      "date": "2026-03-14",
+      "frontmatter": {
+        "location": "drowned-chapel",
+        "tags": [
+          "kael",
+          "reliquary"
+        ]
+      },
+      "id": "s04_the_drowned_chapel",
+      "order": 4,
+      "scenes": [
+        {
+          "beats": [
+            {
+              "answer": "Yes, and...",
+              "id": "s04_the_drowned_chapel-49339e14",
+              "links": [],
+              "provenance": {
+                "raw": "journal"
+              },
+              "question": "Is the door barred?",
+              "raw": "Oracle: Is the door barred? **Yes, and...** (roll 87)",
+              "render": "aside",
+              "roll": 87,
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 13,
+                "vault": null
+              },
+              "table": null,
+              "tags": [],
+              "type": "oracle"
+            },
+            {
+              "id": "s04_the_drowned_chapel-aa5bfb32",
+              "links": [],
+              "provenance": {
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 15,
+                "vault": null
+              },
+              "tags": [],
+              "text": "Kael pressed a shoulder to the door. It gave a finger's width and stopped, water sluicing through the gap in a thin brown curtain.",
+              "type": "narration"
+            },
+            {
+              "attribution_hint": "he said.",
+              "id": "s04_the_drowned_chapel-6aa0eb23",
+              "links": [],
+              "provenance": {
+                "speaker_id": "journal",
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 18,
+                "vault": null
+              },
+              "speaker_id": "kael",
+              "tags": [],
+              "text": "We're not getting through that,",
+              "tone": null,
+              "type": "dialogue"
+            },
+            {
+              "id": "s04_the_drowned_chapel-0ce55681",
+              "links": [],
+              "provenance": {
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 20,
+                "vault": null
+              },
+              "speaker_id": "kael",
+              "tags": [],
+              "text": "Something moved behind it. Something that had been waiting a long time.",
+              "type": "thought"
+            },
+            {
+              "id": "s04_the_drowned_chapel-b0ed0b35",
+              "links": [],
+              "provenance": {
+                "raw": "journal"
+              },
+              "raw": "- [ ] Vow: find the reliquary (dangerous)",
+              "render": "hidden",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 22,
+                "vault": null
+              },
+              "subtype": "mechanic",
+              "tags": [],
+              "type": "mechanic"
+            },
+            {
+              "id": "s04_the_drowned_chapel-d3929424",
+              "links": [],
+              "provenance": {
+                "text": "journal"
+              },
+              "render": "hidden",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 24,
+                "vault": null
+              },
+              "tags": [],
+              "text": "(OOC: I want this to be the turning point of the arc.)",
+              "type": "meta"
+            }
+          ],
+          "cast": [
+            "kael"
+          ],
+          "id": "s04_the_drowned_chapel__sc01",
+          "location": "drowned_chapel",
+          "mood": null,
+          "title": "Approaching the doors"
+        },
+        {
+          "beats": [
+            {
+              "id": "s04_the_drowned_chapel-1b86e00d",
+              "links": [
+                "Drowned Chapel"
+              ],
+              "provenance": {
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 28,
+                "vault": null
+              },
+              "tags": [],
+              "text": "The Drowned Chapel had been beautiful once. Now the pews floated, knocking against each other in the dark like patient animals.",
+              "type": "narration"
+            },
+            {
+              "id": "s04_the_drowned_chapel-b31cddff",
+              "links": [],
+              "provenance": {
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 31,
+                "vault": null
+              },
+              "tags": [],
+              "text": "Mira lit a taper. It guttered, caught, and threw her shadow twelve feet up the wall.",
+              "type": "narration"
+            },
+            {
+              "attribution_hint": "she said.",
+              "id": "s04_the_drowned_chapel-ae2b8120",
+              "links": [],
+              "provenance": {
+                "speaker_id": "journal",
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 34,
+                "vault": null
+              },
+              "speaker_id": "mira",
+              "tags": [],
+              "text": "Don't touch the water,",
+              "tone": null,
+              "type": "dialogue"
+            },
+            {
+              "attribution_hint": null,
+              "id": "s04_the_drowned_chapel-19c2eb03",
+              "links": [],
+              "provenance": {
+                "speaker_id": "journal",
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 34,
+                "vault": null
+              },
+              "speaker_id": "mira",
+              "tags": [],
+              "text": "I mean it.",
+              "tone": null,
+              "type": "dialogue"
+            },
+            {
+              "answer": "No, but...",
+              "id": "s04_the_drowned_chapel-6a847b31",
+              "links": [],
+              "provenance": {
+                "raw": "journal"
+              },
+              "question": "Do they find a way down?",
+              "raw": "Oracle: Do they find a way down? **No, but...** (roll 12)",
+              "render": "aside",
+              "roll": 12,
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 36,
+                "vault": null
+              },
+              "table": null,
+              "tags": [],
+              "type": "oracle"
+            },
+            {
+              "id": "s04_the_drowned_chapel-49339e14",
+              "links": [],
+              "provenance": {
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 38,
+                "vault": null
+              },
+              "tags": [
+                "discovery"
+              ],
+              "text": "There was no stair. There was, instead, a hole where a stair had been, and a rope somebody else had left behind.",
+              "type": "narration"
+            },
+            {
+              "id": "s04_the_drowned_chapel-1e0958f2",
+              "links": [],
+              "provenance": {
+                "text": "journal"
+              },
+              "render": "show",
+              "source": {
+                "config_digest": null,
+                "file": "Sessions/04 Drowned Chapel.md",
+                "file_count": null,
+                "line": 43,
+                "vault": null
+              },
+              "tags": [],
+              "text": "Kael tested the rope. It held.",
+              "type": "narration"
+            }
+          ],
+          "cast": [
+            "kael",
+            "mira"
+          ],
+          "id": "s04_the_drowned_chapel__sc02",
+          "location": "drowned_chapel",
+          "mood": null,
+          "title": "The nave"
+        }
+      ],
+      "source": {
+        "config_digest": null,
+        "file": "Sessions/04 Drowned Chapel.md",
+        "file_count": null,
+        "line": null,
+        "vault": null
+      },
+      "title": "The Drowned Chapel"
+    }
+  ],
+  "characters": [
+    {
+      "aliases": [
+        "Kael",
+        "K.",
+        "the sellsword"
+      ],
+      "color": "#c8ffc8",
+      "description": "A sellsword with a debt he doesn't talk about.",
+      "id": "kael",
+      "is_pc": true,
+      "name": "Kael Ardan",
+      "portrait": "kael",
+      "provenance": {
+        "description": "journal"
+      }
+    },
+    {
+      "aliases": [
+        "Mira"
+      ],
+      "color": "#d0d8ff",
+      "description": "A scholar from the capital.",
+      "id": "mira",
+      "is_pc": false,
+      "name": "Mira",
+      "portrait": "mira",
+      "provenance": {
+        "description": "journal"
+      }
+    }
+  ],
+  "diagnostics": [],
+  "ir_version": "1.0",
+  "locations": [
+    {
+      "background": "bg_drowned_chapel",
+      "id": "drowned_chapel",
+      "name": "The Drowned Chapel",
+      "prompt_hint": "flooded gothic chapel interior",
+      "provenance": {}
+    }
+  ],
+  "story": {
+    "author": "Chee Leong",
+    "source": {
+      "config_digest": "066d996d",
+      "file": null,
+      "file_count": 2,
+      "line": null,
+      "vault": "tests/fixtures/vaults/drowned-chapel"
+    },
+    "title": "The Drowned Chapel"
+  }
+}
