@@ -19,9 +19,56 @@ the fix survives every rebuild.
 
 ## Status
 
-**Design complete, implementation not started.** The full handoff lives in
-[`docs/`](docs/) — start with [docs/00-BRIEF.md](docs/00-BRIEF.md), then
-[docs/08-WORK-PACKAGES.md](docs/08-WORK-PACKAGES.md).
+**Implementation complete.** Pipeline parsing, IR validation, Jinja2 Ren'Py rendering, asset manifest management, and custom Ren'Py shell GUI are fully implemented.
+
+## Quickstart
+
+```bash
+# 1. Install dependencies
+uv sync --all-extras
+
+# 2. Build the visual novel from a journal vault
+uv run rpgj build tests/fixtures/vaults/drowned-chapel --no-llm
+
+# 3. Launch the game in Ren'Py
+make run RENPY_SDK=/path/to/renpy-sdk
+```
+
+## Image Management & Resizing
+
+Real art can be placed directly into `renpy/game/images/bg/` (for backgrounds) or `renpy/game/images/sprite/` (for character portraits). The renderer automatically prioritizes real art over generated placeholders.
+
+You can use the image resizing helper tool via `make` or python script:
+
+### Using Makefile Targets
+
+```bash
+# Resize a background image to 1920x1080 (saves to renpy/game/images/bg/):
+make resize-bg IMG=path/to/my_background.jpg
+
+# Resize a character sprite to 700x1200 (saves to renpy/game/images/sprite/):
+make resize-sprite IMG=path/to/hero.png
+
+# Custom dimension resize:
+make resize IMG=path/to/art.png WIDTH=800 HEIGHT=600 MODE=cover OUT=output_dir/
+```
+
+### Using Python Script Directly
+
+```bash
+# Single image or batch folder resizing:
+python scripts/resize_images.py path/to/image.jpg --preset bg -o renpy/game/images/bg/
+python scripts/resize_images.py path/to/character.png --preset sprite -o renpy/game/images/sprite/
+python scripts/resize_images.py path/to/folder/ -w 1920 -H 1080 --mode cover -o renpy/game/images/bg/
+```
+
+| Parameter | Meaning |
+|---|---|
+| `--preset bg` | 1920 × 1080 target dimensions |
+| `--preset sprite` | 700 × 1200 target dimensions (preserves RGBA transparency) |
+| `--mode cover` | Center-crop & scale to fill exact aspect ratio without stretching (default) |
+| `--mode contain` | Scale proportionally and pad remaining space |
+| `--mode stretch` | Force non-proportional resize |
 
 ## Design decisions
 

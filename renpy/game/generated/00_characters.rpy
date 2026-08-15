@@ -2,6 +2,6 @@
 # Source: build/story.ir.json
 
 define c_kael = Character("Kael Ardan", color="#c8ffc8", image="kael")
-define c_kael_thought = Character("Kael Ardan", color="#c8ffc8", what_italic=True)
+define c_kael_thought = Character("Kael Ardan", color="#c8ffc8", what_font="fonts/Spectral-Italic.ttf")
 define c_mira = Character("Mira", color="#d0d8ff", image="mira")
-define c_oracle = Character("Oracle", color="#8899aa", what_italic=True, what_size=22)
+define c_oracle = Character("Oracle", color="#9ab0c8", what_font="fonts/FiraSans-Italic.ttf", what_size=24)

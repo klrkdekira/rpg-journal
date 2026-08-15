@@ -4,7 +4,8 @@
 {% for char in characters %}
 define c_{{ char.id }} = Character("{{ char.name_escaped }}", color="{{ char.color }}"{% if char.portrait %}, image="{{ char.portrait }}"{% endif %})
 {% if char.is_pc %}
-define c_{{ char.id }}_thought = Character("{{ char.name_escaped }}", color="{{ char.color }}", what_italic=True)
+define c_{{ char.id }}_thought = Character("{{ char.name_escaped }}", color="{{ char.color }}", what_font="fonts/Spectral-Italic.ttf")
 {% endif %}
 {% endfor %}
-define c_oracle = Character("Oracle", color="#8899aa", what_italic=True, what_size=22)
+define c_oracle = Character("Oracle", color="#9ab0c8", what_font="fonts/FiraSans-Italic.ttf", what_size=24)
+

@@ -183,10 +183,11 @@ def assets(
     """Build asset manifest and generate placeholder PNGs."""
     import json
 
-    from rpg_journal.assets.manifest import generate_asset_manifest
+    from rpg_journal.assets.manifest import format_asset_summary, generate_asset_manifest
     from rpg_journal.assets.placeholders import generate_placeholders
     from rpg_journal.ir.models import IR
 
+    collector = DiagnosticCollector()
     cfg = state.config or Config()
     try:
         ir_model = IR.model_validate_json(ir.read_text(encoding="utf-8"))
@@ -196,7 +197,7 @@ def assets(
         raise typer.Exit(code=1) from e
 
     game_dir = Path("renpy/game")
-    manifest = generate_asset_manifest(ir_model, game_dir, cfg)
+    manifest = generate_asset_manifest(ir_model, game_dir, cfg, collector)
 
     manifest_path = output or Path(cfg.project.build) / "assets.manifest.json"
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -207,6 +208,7 @@ def assets(
 
     if not state.quiet:
         typer.echo(f"Wrote asset manifest to '{manifest_path}'")
+        typer.echo(format_asset_summary(manifest))
 
     if emit_placeholders:
         created = generate_placeholders(manifest, game_dir)
@@ -229,7 +231,11 @@ def build(
     """Run full build pipeline: parse -> enrich -> assets -> render."""
     import json
 
-    from rpg_journal.assets.manifest import generate_asset_manifest
+    from rpg_journal.assets.manifest import (
+        copy_inline_images,
+        format_asset_summary,
+        generate_asset_manifest,
+    )
     from rpg_journal.assets.placeholders import generate_placeholders
     from rpg_journal.enrich import enrich_ir
     from rpg_journal.ir.models import dump_ir_json
@@ -261,6 +267,7 @@ def build(
 
     # 4. Assets & Placeholders
     game_dir = Path("renpy/game")
+    copy_inline_images(ir, vault, game_dir, collector)
     manifest = generate_asset_manifest(ir, game_dir, cfg, collector)
     manifest_path = build_dir / "assets.manifest.json"
     manifest_path.write_text(
@@ -280,6 +287,7 @@ def build(
 
     if not state.quiet:
         typer.echo(f"Successfully built journal project from '{vault}' -> '{out_dir}'")
+        typer.echo(format_asset_summary(manifest))
 
 
 @app.command()
@@ -352,6 +360,7 @@ def overrides_prune() -> None:
 def lint() -> None:
     """Validate IR and run renpy lint on generated output."""
     import os
+    import shutil
     import subprocess
 
     from rpg_journal.ir.models import IR
@@ -369,11 +378,24 @@ def lint() -> None:
             raise typer.Exit(code=1) from e
 
     renpy_sdk = os.getenv("RENPY_SDK")
+    renpy_bin = None
     if renpy_sdk:
-        game_path = Path("renpy/game")
+        sdk_path = Path(renpy_sdk)
+        if sdk_path.is_dir():
+            for candidate in ("renpy.sh", "renpy.exe", "renpy"):
+                if (sdk_path / candidate).exists():
+                    renpy_bin = str(sdk_path / candidate)
+                    break
+        elif sdk_path.is_file() or os.access(str(sdk_path), os.X_OK):
+            renpy_bin = str(sdk_path)
+    if not renpy_bin:
+        renpy_bin = shutil.which("renpy.sh") or shutil.which("renpy")
+
+    if renpy_bin:
+        project_path = Path("renpy")
         if not state.quiet:
-            typer.echo(f"Running Ren'Py SDK lint on '{game_path}'...")
-        res = subprocess.run([renpy_sdk, str(game_path), "lint"], check=False)
+            typer.echo(f"Running Ren'Py SDK lint on '{project_path}'...")
+        res = subprocess.run([renpy_bin, str(project_path), "lint", "--error-code"], check=False)
         if res.returncode != 0:
             raise typer.Exit(code=res.returncode)
     elif not state.quiet:
@@ -402,6 +424,8 @@ def schema(
 @app.command()
 def doctor() -> None:
     """Check system configuration, Ren'Py SDK availability, and API key setup."""
+    import shutil
+
     collector = DiagnosticCollector()
 
     # Check config
@@ -414,10 +438,23 @@ def doctor() -> None:
 
     # Check Ren'Py SDK
     renpy_sdk = os.environ.get("RENPY_SDK")
-    if renpy_sdk and Path(renpy_sdk).exists():
-        typer.echo(f"Ren'Py SDK: {renpy_sdk} [OK]")
+    renpy_bin = None
+    if renpy_sdk:
+        sdk_path = Path(renpy_sdk)
+        if sdk_path.is_dir():
+            for candidate in ("renpy.sh", "renpy.exe", "renpy"):
+                if (sdk_path / candidate).exists():
+                    renpy_bin = str(sdk_path / candidate)
+                    break
+        elif sdk_path.exists():
+            renpy_bin = str(sdk_path)
+    if not renpy_bin:
+        renpy_bin = shutil.which("renpy.sh") or shutil.which("renpy")
+
+    if renpy_bin:
+        typer.echo(f"Ren'Py SDK: {renpy_bin} [OK]")
     elif renpy_sdk:
-        collector.warning("W-DOCTOR-SDK", f"RENPY_SDK path does not exist: {renpy_sdk}")
+        collector.warning("W-DOCTOR-SDK", f"RENPY_SDK executable not found in: {renpy_sdk}")
         typer.echo(f"Ren'Py SDK: {renpy_sdk} [NOT FOUND]")
     else:
         collector.warning("W-DOCTOR-SDK", "RENPY_SDK environment variable is not set")

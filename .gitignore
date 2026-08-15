@@ -10,7 +10,13 @@ renpy/game/saves/
 renpy/game/log.txt
 renpy/game/errors.txt
 renpy/game/traceback.txt
+renpy/log.txt
+renpy/errors.txt
+renpy/traceback.txt
 renpy/.ren/
+.DS_Store
+*.DS_Store
+
 # C extensions
 *.so
 

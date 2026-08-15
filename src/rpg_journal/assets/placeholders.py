@@ -30,6 +30,20 @@ def hex_to_rgba(hex_color: str, alpha: int = 180) -> tuple[int, int, int, int]:
     return (200, 200, 200, alpha)
 
 
+FONTS_DIR = Path(__file__).parent / "fonts"
+BUNDLED_FONT = FONTS_DIR / "FiraSans-Regular.ttf"
+
+
+def get_font(size: int = 24) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+    """Load bundled font or fall back to Pillow default font."""
+    if BUNDLED_FONT.exists():
+        try:
+            return ImageFont.truetype(str(BUNDLED_FONT), size)
+        except Exception:
+            pass
+    return ImageFont.load_default()
+
+
 def create_background_placeholder(item: dict[str, Any], output_path: Path) -> None:
     """Create background placeholder PNG image."""
     w, h = item.get("size", [1920, 1080])
@@ -52,13 +66,15 @@ def create_background_placeholder(item: dict[str, Any], output_path: Path) -> No
         width=3,
     )
 
-    font = ImageFont.load_default()
+    font_main = get_font(42)
+    font_sub = get_font(24)
+
     # Centered text: Name and ID
     text_main = f"[PLACEHOLDER] {name}"
     text_sub = f"ID: {asset_id}"
 
-    draw.text((w // 2, h // 2 - 20), text_main, fill=(255, 255, 255), anchor="mm", font=font)
-    draw.text((w // 2, h // 2 + 20), text_sub, fill=(200, 200, 200), anchor="mm", font=font)
+    draw.text((w // 2, h // 2 - 30), text_main, fill=(255, 255, 255), anchor="mm", font=font_main)
+    draw.text((w // 2, h // 2 + 30), text_sub, fill=(200, 200, 200), anchor="mm", font=font_sub)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(output_path, format="PNG")
@@ -81,9 +97,10 @@ def create_sprite_placeholder(
     draw.ellipse([(150, 100), (550, 500)], fill=fill_rgba)  # Head
     draw.ellipse([(100, 400), (600, 1150)], fill=fill_rgba)  # Body
 
-    font = ImageFont.load_default()
-    draw.text((w // 2, 250), name, fill=(255, 255, 255, 255), anchor="mm", font=font)
-    draw.text((w // 2, 290), f"({asset_id})", fill=(220, 220, 220, 255), anchor="mm", font=font)
+    font_name = get_font(36)
+    font_sub = get_font(22)
+    draw.text((w // 2, 240), name, fill=(255, 255, 255, 255), anchor="mm", font=font_name)
+    draw.text((w // 2, 285), f"({asset_id})", fill=(220, 220, 220, 255), anchor="mm", font=font_sub)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(output_path, format="PNG")

@@ -80,6 +80,16 @@ class DiagnosticCollector:
         return any(d.severity == "error" for d in self.diagnostics)
 
     @property
+    def has_warnings(self) -> bool:
+        """Return True if any warning diagnostic has been recorded."""
+        return any(d.severity == "warning" for d in self.diagnostics)
+
+    @property
+    def has_infos(self) -> bool:
+        """Return True if any info diagnostic has been recorded."""
+        return any(d.severity == "info" for d in self.diagnostics)
+
+    @property
     def errors(self) -> list[Diagnostic]:
         """Return all error diagnostics."""
         return [d for d in self.diagnostics if d.severity == "error"]

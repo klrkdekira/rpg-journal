@@ -4,12 +4,45 @@ define rpgj_chapters = [
   {
     "id": "s04_s_04_drowned_chapel",
     "title": "The Drowned Chapel",
-    "order": 4
+    "label": "s04_s_04_drowned_chapel",
+    "order": 4,
+    "scenes": [
+      {
+        "id": "s04_s_04_drowned_chapel__sc02",
+        "title": "Approaching the doors",
+        "label": "s04_s_04_drowned_chapel__sc02"
+      },
+      {
+        "id": "s04_s_04_drowned_chapel__sc03",
+        "title": "The nave",
+        "label": "s04_s_04_drowned_chapel__sc03"
+      },
+      {
+        "id": "s04_s_04_drowned_chapel__sc04",
+        "title": "The nave",
+        "label": "s04_s_04_drowned_chapel__sc04"
+      }
+    ]
   },
   {
     "id": "s05_s_05_the_reliquary",
     "title": "The Reliquary",
-    "order": 5
+    "label": "s05_s_05_the_reliquary",
+    "order": 5,
+    "scenes": [
+      {
+        "id": "s05_s_05_the_reliquary__sc02",
+        "title": "Down the rope",
+        "label": "s05_s_05_the_reliquary__sc02"
+      },
+      {
+        "id": "s05_s_05_the_reliquary__sc03",
+        "title": "What was left",
+        "label": "s05_s_05_the_reliquary__sc03"
+      }
+    ]
   }
 ]
 define rpgj_story_title = "The Drowned Chapel"
+define rpgj_menu_background = "bg_drowned_chapel"
+define rpgj_show_mechanics_default = False

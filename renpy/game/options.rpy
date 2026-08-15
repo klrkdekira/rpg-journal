@@ -28,3 +28,8 @@ default preferences.afm_time = 15
 
 define config.save_directory = "rpg_journal_saves"
 define config.window_icon = None
+
+define config.history_length = 250
+define config.rollback_enabled = True
+define config.check_conflicting_properties = True
+
